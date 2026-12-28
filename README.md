@@ -90,3 +90,21 @@ The files are intentionally empty: you fill them in chapter after chapter.
 ```
 
 👉 Branches `chap1` to `chap5` hold the solution of each chapter, with a test suite (`uv run pytest`) that runs without any API key.
+
+## For litellm on the gb10 connection
+
+
+Use this LiteLLM AI gateway for model inference.
+
+Gateway URL: http://192.168.1.16:4000
+Virtual Key: 
+
+LiteLLM is a gateway that exposes OpenAI and Anthropic compatible APIs. Send the Virtual Key as a Bearer token (Authorization: Bearer sk-p6h0so_ncJn3uoRT4pY8Wg) to:
+- POST http://192.168.1.16:4000/v1/chat/completions (OpenAI Chat Completions)
+- POST http://192.168.1.16:4000/v1/responses (OpenAI Responses)
+- POST http://192.168.1.16:4000/v1/messages (Anthropic Messages)
+- GET http://192.168.1.16:4000/v1/models (models this key can use)
+
+To run Codex through this gateway, set OPENAI_BASE_URL=http://192.168.1.16:4000/v1 and OPENAI_API_KEY=sk-CCCCCC
+
+Docs for everything else LiteLLM supports: https://docs.litellm.ai/docs/
